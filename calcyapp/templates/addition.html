@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Addition</title>
+<style>
+ * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #a24b89);
+  }
+
+  .container {
+    background: #ffffff;
+    width: 360px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* colored header */
+  h2 {
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    color: #fff;
+    padding: 18px;
+    letter-spacing: 1px;
+  }
+
+  <!-- form { padding: 25px 30px 30px; text-align: left; } -->
+
+  <!-- label { display: block; margin-bottom: 6px; font-weight: bold; color: #5a4fcf; } -->
+  <!-- .answer-label { color: #2e7d32; } -->
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 2px solid #d6d9f5;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #f7f8ff;
+    color: #333;
+    outline: none;
+    transition: 0.2s;
+  }
+  input:focus { border-color: #667eea; background: #fff; box-shadow: 0 0 6px rgba(102,126,234,0.5); }
+
+  /* answer box in green */
+  input[name="answer"] {
+    border-color: #a5d6a7;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-weight: bold;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #ea7166, #a24b4b);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(118,75,162,0.4); }
+  button:active { transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Addition</h2>
+  <form>
+  Number 1 : <input type="number" name="num1" placeholder="Enter first number"  value="{{num1}}" > <br><br>
+  number 2 : <input type="number" name="num2" placeholder="Enter second number" value="{{num2}}"><br> <br>
+  Answer : <input type="number" name="answer" value="{{answer}}"><br><br>
+  <button type="submit" formaction="{%url 'addition'%}">Add</button>
+  </form>
+  <p id="result"></p>
+</div>
+
+
+</body>
+</html>
