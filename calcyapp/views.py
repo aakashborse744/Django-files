@@ -29,14 +29,8 @@ def multiplication(request):
     num1 = request.GET["num1"]
     num2 = request.GET["num2"]
 
-    if int(num2) > 0:
-        
-        answer = int(num1) * int(num2)
-        return render(request, "multiplication.html", {"num1":num1, "num2": num2, "answer": answer})
-
-    else:
-        return render(request, 'multiplication.html', {'answer' : "cannot divide by zero"})
-
+    answer = int(num1) * int(num2)
+    return render(request, "multiplication.html", {"num1":num1, "num2": num2, "answer": answer})
 
 def getdivision(request):
     return render(request, 'division.html')
